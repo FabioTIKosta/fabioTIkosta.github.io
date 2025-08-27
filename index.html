@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SongBook+ — Letras & Cifras</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<header>
+  <h1>SongBook+ <span class="tag">letras &amp; cifras</span></h1>
+  <nav>
+    <button id="tab-biblioteca" class="active">Biblioteca &amp; Cadastro</button>
+    <button id="tab-livro">Livro Virtual</button>
+  </nav>
+</header>
+
+<main>
+  <section id="biblioteca" class="tab active">
+    <div class="panel">
+      <h2 id="form-title">Cadastrar música</h2>
+      <div class="form">
+        <input id="edit-id" type="hidden" />
+        <label>Título<br/>
+          <input id="title" type="text" placeholder="Ex.: Vinho Tinto"/>
+        </label>
+        <label>Artista/Autor (opcional)<br/>
+          <input id="artist" type="text" placeholder="Ex.: Banda.Satus"/>
+        </label>
+
+        <!-- Letra (sem cifras) com paleta de cores por parágrafo -->
+        <details open>
+          <summary><b>Letra (sem cifras)</b></summary>
+          <div class="row gap wrap">
+            <label class="inline">Cor da fonte: <input id="line-color" type="color" value="#ffcc00"/></label>
+            <button id="btn-apply-color" type="button">Aplicar cor às linhas selecionadas</button>
+            <button id="btn-clear-color" type="button">Remover cor das linhas selecionadas</button>
+          </div>
+          <textarea id="lyrics" rows="10" placeholder="Escreva apenas a letra aqui. Use --- numa linha para quebrar página."></textarea>
+          <small>Linha colorida é salva com prefixo <code>{#RRGGBB}</code>, ex.: <code>{#FF0000} Minha linha</code>.</small>
+        </details>
+
+        <!-- Cifras separadas -->
+        <details open>
+          <summary><b>Cifras (separadas)</b></summary>
+          <textarea id="chords" rows="8" placeholder="Coloque as cifras aqui (livre). Este painel aparecerá ao lado da letra."></textarea>
+        </details>
+
+        <!-- Compatibilidade: conteúdo único (ChordPro) -->
+        <details>
+          <summary><b>Opcional: conteúdo único (ChordPro)</b> — compatível com versões antigas</summary>
+          <textarea id="content" rows="6" placeholder="[C]Intro [G]Verso
+--- (quebra de página)
+[Am]Na [F]estrada [G]vou"></textarea>
+        </details>
+
+        <div class="form-row">
+          <button id="btn-save">Salvar música</button>
+          <button id="btn-update" class="hidden">Atualizar música</button>
+          <button id="btn-cancel-edit" class="hidden">Cancelar edição</button>
+          <button id="btn-clear">Limpar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Índice de músicas</h2>
+      <input id="search" type="search" placeholder="Buscar por título..."/>
+      <ul id="song-list" class="list"></ul>
+      <div class="row gap">
+        <button id="btn-export">Exportar .json</button>
+        <label class="import">
+          Importar .json
+          <input id="file-import" type="file" accept="application/json"/>
+        </label>
+        <button id="btn-reset">Zerar tudo</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="livro" class="tab">
+    <div class="viewer-toolbar">
+      <div class="row gap">
+        <select id="select-song"></select>
+        <button id="btn-edit-current">Editar música</button>
+      </div>
+      <div class="row gap">
+        <label>Linhas/página
+          <input id="lines-per-page" type="number" min="8" max="40" value="16"/>
+        </label>
+        <label>Tamanho da fonte
+          <input id="font-size" type="range" min="14" max="28" value="18"/>
+        </label>
+        <button id="btn-palco">Modo palco</button>
+      </div>
+    </div>
+
+    <div class="viewer-2col">
+      <div class="col col-lyrics">
+        <div class="book">
+          <button class="nav left" id="prev" title="Página anterior">⟨</button>
+          <div class="page" id="page" title="Toque/arraste • ←/→ para páginas"></div>
+          <button class="nav right" id="next" title="Próxima página">⟩</button>
+        </div>
+
+        <div class="viewer-footer">
+          <div>
+            <button id="btn-indice">Voltar ao índice</button>
+          </div>
+          <div>
+            <span id="page-info">Página 1/1</span>
+            <input id="jump" type="number" min="1" value="1"/>
+            <button id="btn-jump">Ir</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="col col-chords" id="chords-panel">
+        <h3>Cifras</h3>
+        <pre id="chords-text" class="chords-box">(sem cifras separadas para esta música)</pre>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <small>Funciona offline • Dados salvos no navegador (localStorage)</small>
+</footer>
+
+<!-- Toast de desfazer -->
+<div id="undo-toast" class="toast hidden">
+  <span id="undo-msg"></span>
+  <button id="btn-undo" type="button">Desfazer</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
